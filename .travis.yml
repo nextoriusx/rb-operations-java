@@ -1,0 +1,11 @@
+language: java
+jdk:
+  - openjdk17
+script:
+  - mvn -B --no-transfer-progress clean test
+branches:
+  only:
+    - master
+    - develop
+    - /^feature\/.*$/
+    - /^release\/.*$/

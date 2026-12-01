@@ -1,0 +1,11 @@
+flowchart TD
+  U[Capturista / Analista - prototipo de API local] --> H[Servidor HTTP Java 17 - localhost]
+  H --> K[Control de clave temporal de laboratorio]
+  K --> C1[Endpoint DAILY /api/v1/daily]
+  K --> C2[Endpoint PLANT RECONT /api/v1/plant-recont]
+  C1 --> S1[DailyService: 720 min + rendimiento + idempotencia]
+  C2 --> S2[PlantRecont: diferencia físico-contable]
+  S1 --> M[(Map temporal en memoria)]
+  SRC[GitHub: master / develop / feature] --> CI[Travis CI: mvn test / JUnit 5]
+  SRC --> PM[Zube: Issues y milestones Beta / RC]
+  FUT[No implementado: SQL, offline, roles, TLS, aprobaciones] -.-> H
