@@ -13,4 +13,20 @@ class DailyServiceTest {
     @Test void noDivideEntreCero() {assertTrue(Double.isNaN(new DailyReport("D","DS","k6",0,720,0,0,20).performanceMetersPerHour()));}
     @Test void inventarioExcluyePorLlegar() {assertEquals(-3,new PlantRecont("X","DEMO",12,15,10).difference());}
     @Test void minutosNegativosRechazados() {assertThrows(IllegalArgumentException.class,()->new DailyService().submit(new DailyReport("D","DS","k7",721,-1,0,0,20)));}
+
+    @Test
+    void rechazaTurnoConExcesoDeMinutos() {
+        DailyService service = new DailyService();
+
+        DailyReport report = new DailyReport(
+            "DEMO", "DS", "k8",
+            300, 421, 0, 0, 20
+        );
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.submit(report)
+        );
+    }
+
 }
