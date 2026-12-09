@@ -1,4 +1,64 @@
-# RB Operations – Beta académica (DAILY / PLANT RECONT)
+
+# RB Operations – Sistema Académico de Gestión Operativa Raise Boring
+
+**Proyecto:** RB Operations  
+**Institución:** Universidad Tecmilenio  
+**Asignatura:** Taller de productividad basada en herramientas tecnológicas  
+**Etapa:** Fase IV – Resultados  
+**Tecnologías:** Java 17, Apache Maven, JUnit 5, GitHub Actions y Travis CI  
+**Modalidad:** Prototipo académico con datos sintéticos  
+
+## 1. Resumen ejecutivo
+
+RB Operations es un prototipo académico desarrollado en Java para apoyar la validación de información operativa relacionada con proyectos de perforación Raise Boring.
+
+### Problema identificado
+
+Los registros operativos pueden presentar inconsistencias en la duración de turnos, duplicidad de información y diferencias entre inventarios físicos y contables.
+
+Estas situaciones dificultan la integridad de los datos, el análisis del rendimiento operativo y la trazabilidad de los registros.
+
+### Solución desarrollada
+
+El prototipo contempla dos dominios principales:
+
+- **DAILY:** validación de turnos operativos de 720 minutos, cálculo de rendimiento e idempotencia mediante claves de operación.
+- **PLANT RECONT:** cálculo de diferencias entre inventario físico y contable.
+
+La solución utiliza Java 17, una API HTTP local y almacenamiento temporal en memoria. Las pruebas automatizadas se ejecutan mediante Maven y JUnit 5.
+
+### Arquitectura
+
+La arquitectura documenta los componentes de aplicación, los endpoints REST, el almacenamiento temporal, el control de versiones y la integración continua.
+
+[Consultar diagrama de arquitectura](docs/architecture.mmd)
+
+El proyecto utiliza GitHub para administrar código, ramas y Pull Requests; Zube para la gestión visual de actividades; y GitHub Actions y Travis CI para ejecutar verificaciones automatizadas.
+
+### Alcance y limitaciones
+
+El prototipo utiliza exclusivamente datos sintéticos. No incorpora actualmente autenticación completa por usuario y rol, base de datos persistente, operación offline, aprobaciones ni despliegue productivo.
+
+## 2. Tabla de contenidos
+
+1. [Resumen ejecutivo](#1-resumen-ejecutivo)
+2. [Tabla de contenidos](#2-tabla-de-contenidos)
+3. [Alcance Beta implementado](#alcance-beta-implementado)
+4. [Limitaciones expresas](#limitaciones-expresas)
+5. [Compilar y probar](#compilar-y-probar-java-17)
+6. [Iniciar API local](#iniciar-api-local)
+7. [Ejemplo de uso](#ejemplo-datos-ficticios)
+8. [Integración y control de versiones](#integración-y-workflow-planeados)
+9. [Arquitectura técnica](docs/architecture.mmd)
+10. [Requerimientos técnicos](docs/requirements.md)
+11. [Instalación](docs/installation.md)
+12. [Configuración](docs/configuration.md)
+13. [Manual del usuario](docs/user-guide.md)
+14. [Manual del administrador](docs/admin-guide.md)
+15. [Guía de contribución](docs/contributing.md)
+16. [Roadmap](docs/roadmap.md)
+
+## Alcance técnico del prototipo Beta
 
 Prototipo aislado con **datos sintéticos** para Fase III de Tecmilenio. Java 17, API HTTP local JSON, servicios por dominio y ocho pruebas JUnit 5. No usa datos, claves, dominios ni infraestructura de Master Drilling.
 
@@ -16,7 +76,7 @@ javac -d out src/main/java/mx/academic/rb/*.java
 java -cp out mx.academic.rb.SmokeTest
 mvn -B clean test
 ```
-La última instrucción ejecuta **ocho pruebas JUnit 5** y requiere Maven e Internet para resolver dependencias la primera vez.
+La última instrucción ejecuta **nueve pruebas JUnit 5** y requiere Maven e Internet para resolver dependencias la primera vez.
 
 ## Iniciar API local
 ```bash
