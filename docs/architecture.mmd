@@ -1,11 +1,45 @@
-flowchart TD
-  U[Capturista / Analista - prototipo de API local] --> H[Servidor HTTP Java 17 - localhost]
-  H --> K[Control de clave temporal de laboratorio]
-  K --> C1[Endpoint DAILY /api/v1/daily]
-  K --> C2[Endpoint PLANT RECONT /api/v1/plant-recont]
-  C1 --> S1[DailyService: 720 min + rendimiento + idempotencia]
-  C2 --> S2[PlantRecont: diferencia físico-contable]
-  S1 --> M[(Map temporal en memoria)]
-  SRC[GitHub: master / develop / feature] --> CI[Travis CI: mvn test / JUnit 5]
-  SRC --> PM[Zube: Issues y milestones Beta / RC]
-  FUT[No implementado: SQL, offline, roles, TLS, aprobaciones] -.-> H
+
+flowchart TB
+    U["Usuario / Analista<br/>Prototipo académico"]
+    H["Servidor HTTP local<br/>Java 17 - localhost"]
+    K["Validación de clave<br/>temporal de laboratorio"]
+
+    subgraph APP["Aplicación RB Operations"]
+        H --> K
+        K --> D["Endpoint DAILY<br/>/api/v1/daily"]
+        K --> P["Endpoint PLANT RECONT<br/>/api/v1/plant-recont"]
+        D --> DS["DailyService<br/>720 minutos<br/>Rendimiento e idempotencia"]
+        P --> PS["PlantRecont<br/>Diferencia físico-contable"]
+        DS --> M[("Map temporal<br/>en memoria")]
+    end
+
+    U -->|HTTP / JSON| H
+
+    subgraph DEV["Desarrollo y control de versiones"]
+        G["GitHub<br/>master / develop / feature"]
+        Z["Zube<br/>Issues y milestones<br/>Beta / RC"]
+        G --> Z
+    end
+
+    subgraph CI["Integración continua validada"]
+        GA["GitHub Actions<br/>Java 17 + Maven"]
+        T["Travis CI<br/>Build #1 Passed"]
+        J["JUnit 5<br/>9 pruebas aprobadas<br/>0 fallos"]
+        GA --> J
+        T --> J
+    end
+
+    G --> GA
+    G --> T
+    G -.->|Código fuente| APP
+
+    F["Fuera del alcance actual<br/>SQL, modo offline, roles,<br/>TLS y aprobaciones"]
+    F -.-> H
+
+    classDef validado fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef pendiente fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef normal fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+
+    class GA,T,J validado
+    class F pendiente
+    class U,H,K,D,P,DS,PS,M,G,Z normal
